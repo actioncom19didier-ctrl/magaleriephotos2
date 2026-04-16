@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Galerie Photos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ccf4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 72px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(800px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Image en plein écran */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+            border-color: crimson;
+            border: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ma Galerie Photos</h1>
+
+    <div class="gallery">
+        <img src="photos/animaux/oiseau.jpg" onclick="openLightbox (this.src)" title="Oiseau">
+        <img src="photos/animaux/perroquet.jpg" onclick="openLightbox (this.src)">
+        <img src="photos/animaux/savane.jpg" onclick="openLightbox (this.src)">
+        <img src="photos/animaux/tigre.jpg" onclick="openLightbox (this.src)">
+        <img src="photos/animaux/ours-blanc-polaire.jpg" onclick="openLightbox (this.src)">
+        <img src="photos/animaux/tigre-qui-surveille.jpg" onclick="openLightbox (this.src)">
+        <img src="photos/animaux/toucan.jpg" onclick="openLightbox (this.src)">
+        <img src="photos/animaux/zebre-dans-la-savane.jpg" onclick="openLightbox (this.src)">
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img">
+    </div>
+
+    <script>
+        function openLightbox(src) {
+            document.getElementById("lightbox-img").src = src;
+            document.getElementById("lightbox").style.display = "flex";
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
